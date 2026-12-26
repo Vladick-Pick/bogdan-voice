@@ -1,0 +1,15 @@
+{
+  "name": "bogdan-voice",
+  "version": "0.1.0",
+  "description": "An archived voice bridge between a local browser and a smart speaker",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "setup": "node kit/scripts/setup.mjs",
+    "start": "node kit/scripts/start.mjs",
+    "test:audio": "node --experimental-test-module-mocks --test mini-bridge/mini-audio/test_mic_guard.mjs mini-bridge/mini-audio/test_verify_candidate.mjs mini-bridge/mini-audio/test_mini_wake.mjs",
+    "test:bridge": "node --experimental-test-module-mocks --test mini-bridge/mini-audio/test_bridge.mjs mini-bridge/mini-audio/test_wake_bridge.mjs"
+  },
+  "dependencies": { "ws": "^8.18.3" }
+}

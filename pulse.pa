@@ -1,0 +1,7 @@
+.fail
+load-module module-native-protocol-unix socket=/run/bogdan-voice/pulse.sock auth-anonymous=0
+load-module module-null-sink sink_name=bogdan_input rate=16000 channels=1 channel_map=mono
+load-module module-remap-source source_name=bogdan_mic master=bogdan_input.monitor channels=1 channel_map=mono
+load-module module-null-sink sink_name=bogdan_output rate=48000 channels=2
+set-default-source bogdan_mic
+set-default-sink bogdan_output
